@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generación del 27</title>
+</head>
+
+<body>
+
+<h1>Generación del 27</h1>
+
+    <ol id="lista"></ol>
+
+    <script>
+        fetch('./autores.json')
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error('No se pudo cargar el archivo JSON.');
+                }
+                return response.json();
+            })
+            .then(function(data) {
+
+                let lista = document.getElementById("lista");
+
+                for (let propiedad in data) {
+
+                    let li = document.createElement("li");
+
+                    // Si es el array de miembros
+                    if (Array.isArray(data[propiedad])) {
+
+                        li.textContent = propiedad;
+
+                        let sublista = document.createElement("ul");
+
+                        for (let autor of data[propiedad]) {
+                            let subli = document.createElement("li");
+                            subli.textContent = autor;
+                            sublista.appendChild(subli);
+                        }
+
+                        li.appendChild(sublista);
+
+                    } else {
+                        li.textContent = propiedad + ": " + data[propiedad];
+                    }
+
+                    lista.appendChild(li);
+                }
+
+            })
+            .catch(function(error) {
+                console.error('Se produjo un error al cargar el archivo JSON:', error);
+            });
+    </script>
+    
+</body>
+</html>
